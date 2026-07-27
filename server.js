@@ -4,6 +4,7 @@ const express = require("express");
 const helmet = require("helmet");
 const cors = require("cors");
 const backendRoutes = require("./routes/backend");
+const authRoutes = require("./routes/auth");
 
 const app = express();
 
@@ -19,6 +20,7 @@ const shopifyRoutes = require("./routes/shopify");
 
 app.use("/", shopifyRoutes);
 app.use("/", backendRoutes);
+app.use("/", authRoutes);
 
 const PORT = process.env.PORT || 3000;
 
