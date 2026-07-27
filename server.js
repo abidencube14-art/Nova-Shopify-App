@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const helmet = require("helmet");
 const cors = require("cors");
+const backendRoutes = require("./routes/backend");
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use(express.json());
 const shopifyRoutes = require("./routes/shopify");
 
 app.use("/", shopifyRoutes);
+app.use("/", backendRoutes);
 
 const PORT = process.env.PORT || 3000;
 
